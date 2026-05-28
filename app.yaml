@@ -1,0 +1,20 @@
+runtime: nodejs22
+instance_class: F2
+env_variables:
+  NODE_ENV: production
+  DATABASE_URL: postgres://taskflow_user:TaskFlow2024!@/taskflow?host=/cloudsql/taskflow-497711:us-central1:taskflow-pg
+  SESSION_SECRET: e15d3fce0773af84cbdcf00204798fbeb5c67a881b5edef87ba852352c4ad45c
+  FRONTEND_URL: https://taskflow-497711.appspot.com
+handlers:
+  - url: /api/.*
+    script: auto
+    secure: always
+  - url: /static
+    static_dir: frontend/dist
+    secure: always
+  - url: /.*
+    script: auto
+    secure: always
+automatic_scaling:
+  min_instances: 0
+  max_instances: 10

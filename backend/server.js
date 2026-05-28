@@ -71,10 +71,21 @@ app.use('/api/auth', authRoutes);
 app.use('/api/teams', teamsRoutes);
 app.use('/api/tasks', tasksRoutes);
 
-// Health check / Root
-app.get('/', (req, res) => {
-  res.json({ message: 'TaskFlow API Server is running successfully.' });
-});
+// Serve frontend static files in production
+if (process.env.NODE_ENV === 'production') {
+  const frontendDistPath = path.join(__dirname, '../frontend/dist');
+  app.use(express.static(frontendDistPath));
+  
+  // Serve index.html for all non-API routes
+  app.get('*', (req, res) => {
+    res.sendFile(path.join(frontendDistPath, 'index.html'));
+  });
+} else {
+  // Health check / Root for development
+  app.get('/', (req, res) => {
+    res.json({ message: 'TaskFlow API Server is running successfully.' });
+  });
+}
 
 // Start listening and sync database models
 const startServer = async () => {

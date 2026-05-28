@@ -1,0 +1,5 @@
+# Ignore local environment files – we provide env vars at deploy time
+.env*
+.env.production
+.env.development
+node_modules
