@@ -10,6 +10,7 @@ import path from 'path';
 import sequelize from './config/db.js';
 import authRoutes from './routes/auth.js';
 import teamsRoutes from './routes/teams.js';
+import tasksRoutes from './routes/tasks.js';
 
 // Load environment variables
 dotenv.config();
@@ -68,6 +69,7 @@ app.use(passport.session());
 // Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/teams', teamsRoutes);
+app.use('/api/tasks', tasksRoutes);
 
 // Health check / Root
 app.get('/', (req, res) => {
