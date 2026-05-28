@@ -8,8 +8,8 @@ import { fileURLToPath } from 'url';
 import path from 'path';
 
 import sequelize from './config/db.js';
-import './config/passport.js'; // load passport config
 import authRoutes from './routes/auth.js';
+import teamsRoutes from './routes/teams.js';
 
 // Load environment variables
 dotenv.config();
@@ -67,6 +67,7 @@ app.use(passport.session());
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/teams', teamsRoutes);
 
 // Health check / Root
 app.get('/', (req, res) => {
